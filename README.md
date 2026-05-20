@@ -33,7 +33,7 @@ That is the entire prompt. The sketch carried all the spec.
 
 ## 📺 Watch the full tutorial
 
-YouTube: **link added on publish** → https://www.youtube.com/@AyyazTech
+YouTube: https://www.youtube.com/watch?v=QmZ64W4qzGo
 
 ## 🔔 Subscribe
 
