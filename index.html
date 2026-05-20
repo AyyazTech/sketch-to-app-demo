@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>My Tasks · todo.app</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%85%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f7fb;
+        --bg-grad-1: #eef2ff;
+        --bg-grad-2: #fdf2f8;
+        --surface: #ffffff;
+        --surface-2: #f8fafc;
+        --border: #e5e7eb;
+        --border-strong: #d1d5db;
+        --text: #0f172a;
+        --text-soft: #475569;
+        --text-mute: #94a3b8;
+        --brand: #4f46e5;
+        --brand-strong: #4338ca;
+        --brand-soft: #eef2ff;
+        --success: #10b981;
+        --danger: #ef4444;
+        --ring: 0 0 0 4px rgba(79, 70, 229, 0.18);
+        --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+        --shadow-md: 0 8px 24px -12px rgba(15, 23, 42, 0.18),
+          0 2px 6px rgba(15, 23, 42, 0.05);
+        --shadow-lg: 0 30px 60px -24px rgba(15, 23, 42, 0.25),
+          0 8px 20px -8px rgba(15, 23, 42, 0.12);
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 18px;
+        --radius-xl: 22px;
+        --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1020;
+          --bg-grad-1: #0f172a;
+          --bg-grad-2: #1e1b4b;
+          --surface: #0f172a;
+          --surface-2: #111a31;
+          --border: #1f2a44;
+          --border-strong: #2a3656;
+          --text: #e2e8f0;
+          --text-soft: #cbd5e1;
+          --text-mute: #64748b;
+          --brand: #818cf8;
+          --brand-strong: #a5b4fc;
+          --brand-soft: #1e1b4b;
+          --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+          --shadow-md: 0 8px 24px -12px rgba(0, 0, 0, 0.6),
+            0 2px 6px rgba(0, 0, 0, 0.35);
+          --shadow-lg: 0 30px 60px -24px rgba(0, 0, 0, 0.7),
+            0 8px 20px -8px rgba(0, 0, 0, 0.5);
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        min-height: 100dvh;
+        font-family:
+          "Inter",
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(
+            1200px 600px at 10% -10%,
+            var(--bg-grad-1),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 500px at 110% 10%,
+            var(--bg-grad-2),
+            transparent 55%
+          ),
+          var(--bg);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        display: grid;
+        place-items: center;
+        padding: 28px 16px 64px;
+      }
+
+      .app {
+        width: 100%;
+        max-width: 560px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+        backdrop-filter: saturate(140%) blur(8px);
+      }
+
+      /* Browser chrome */
+      .chrome {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--border);
+      }
+      .traffic {
+        display: flex;
+        gap: 6px;
+      }
+      .traffic span {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #d1d5db;
+      }
+      .traffic span:nth-child(1) {
+        background: #ff5f57;
+      }
+      .traffic span:nth-child(2) {
+        background: #febc2e;
+      }
+      .traffic span:nth-child(3) {
+        background: #28c840;
+      }
+      .url {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        justify-content: center;
+        font-size: 12.5px;
+        color: var(--text-soft);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 6px 14px;
+        max-width: 280px;
+        margin: 0 auto;
+        font-feature-settings: "tnum" 1;
+      }
+      .url svg {
+        width: 12px;
+        height: 12px;
+        opacity: 0.7;
+      }
+      .chrome .plus {
+        width: 22px;
+        height: 22px;
+        display: inline-grid;
+        place-items: center;
+        color: var(--text-mute);
+        border-radius: 6px;
+      }
+
+      /* Header */
+      header.page {
+        padding: 28px 28px 8px;
+      }
+      header.page h1 {
+        margin: 0;
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      header.page p {
+        margin: 6px 0 0;
+        color: var(--text-soft);
+        font-size: 14px;
+      }
+
+      /* Compose */
+      form.compose {
+        padding: 18px 28px 4px;
+        display: flex;
+        gap: 10px;
+      }
+      .field {
+        flex: 1;
+        position: relative;
+      }
+      .field input {
+        width: 100%;
+        height: 48px;
+        padding: 0 14px 0 40px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: var(--radius-md);
+        font-size: 15px;
+        font-family: inherit;
+        outline: none;
+        transition:
+          border-color 0.15s var(--ease),
+          box-shadow 0.15s var(--ease),
+          background 0.15s var(--ease);
+      }
+      .field input::placeholder {
+        color: var(--text-mute);
+      }
+      .field input:focus {
+        border-color: var(--brand);
+        box-shadow: var(--ring);
+      }
+      .field .icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-mute);
+        pointer-events: none;
+      }
+      button.add {
+        height: 48px;
+        padding: 0 18px;
+        border: 0;
+        border-radius: var(--radius-md);
+        background: var(--brand);
+        color: #fff;
+        font-weight: 600;
+        font-size: 14.5px;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.18) inset,
+          0 6px 14px -6px rgba(79, 70, 229, 0.55);
+        transition:
+          transform 0.08s var(--ease),
+          background 0.15s var(--ease),
+          box-shadow 0.15s var(--ease);
+      }
+      button.add:hover {
+        background: var(--brand-strong);
+      }
+      button.add:active {
+        transform: translateY(1px);
+      }
+      button.add:focus-visible {
+        outline: none;
+        box-shadow: var(--ring);
+      }
+      button.add:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+
+      /* Filters */
+      .filters {
+        display: flex;
+        gap: 6px;
+        padding: 14px 28px 0;
+      }
+      .filter {
+        appearance: none;
+        background: transparent;
+        border: 1px solid transparent;
+        color: var(--text-soft);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 500;
+        font-family: inherit;
+        cursor: pointer;
+        transition:
+          background 0.15s var(--ease),
+          color 0.15s var(--ease),
+          border-color 0.15s var(--ease);
+      }
+      .filter:hover {
+        background: var(--surface-2);
+        color: var(--text);
+      }
+      .filter[aria-pressed="true"] {
+        background: var(--brand-soft);
+        color: var(--brand-strong);
+        border-color: transparent;
+      }
+      @media (prefers-color-scheme: dark) {
+        .filter[aria-pressed="true"] {
+          color: var(--brand);
+        }
+      }
+
+      /* List */
+      ul.list {
+        list-style: none;
+        margin: 10px 0 0;
+        padding: 6px 14px 6px;
+      }
+      li.task {
+        display: grid;
+        grid-template-columns: 22px 1fr auto;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: var(--radius-md);
+        transition: background 0.15s var(--ease);
+        animation: pop-in 0.28s var(--ease) both;
+      }
+      li.task:hover {
+        background: var(--surface-2);
+      }
+      li.task.removing {
+        animation: pop-out 0.22s var(--ease) forwards;
+      }
+
+      @keyframes pop-in {
+        from {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes pop-out {
+        to {
+          opacity: 0;
+          transform: translateX(8px);
+          height: 0;
+          padding-top: 0;
+          padding-bottom: 0;
+          margin: 0;
+        }
+      }
+
+      /* Checkbox */
+      .check {
+        position: relative;
+        width: 22px;
+        height: 22px;
+      }
+      .check input {
+        appearance: none;
+        -webkit-appearance: none;
+        margin: 0;
+        width: 22px;
+        height: 22px;
+        border-radius: 7px;
+        border: 1.5px solid var(--border-strong);
+        background: var(--surface);
+        cursor: pointer;
+        transition:
+          background 0.15s var(--ease),
+          border-color 0.15s var(--ease),
+          box-shadow 0.15s var(--ease);
+      }
+      .check input:hover {
+        border-color: var(--brand);
+      }
+      .check input:focus-visible {
+        outline: none;
+        box-shadow: var(--ring);
+      }
+      .check input:checked {
+        background: var(--brand);
+        border-color: var(--brand);
+      }
+      .check svg {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 14px;
+        height: 14px;
+        color: #fff;
+        pointer-events: none;
+        opacity: 0;
+        transform: scale(0.6);
+        transition:
+          opacity 0.15s var(--ease),
+          transform 0.18s var(--ease);
+      }
+      .check input:checked + svg {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* Task text */
+      .task-text {
+        font-size: 15px;
+        color: var(--text);
+        line-height: 1.35;
+        word-break: break-word;
+        position: relative;
+        cursor: text;
+      }
+      .task-text[contenteditable="true"] {
+        outline: none;
+        background: var(--brand-soft);
+        border-radius: 6px;
+        padding: 2px 6px;
+        margin: -2px -6px;
+      }
+      li.task.done .task-text {
+        color: var(--text-mute);
+        text-decoration: line-through;
+        text-decoration-thickness: 1.5px;
+        text-decoration-color: rgba(100, 116, 139, 0.6);
+      }
+
+      /* Delete */
+      .delete {
+        background: transparent;
+        border: 0;
+        color: var(--text-mute);
+        cursor: pointer;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        display: inline-grid;
+        place-items: center;
+        opacity: 0;
+        transform: translateX(4px);
+        transition:
+          opacity 0.15s var(--ease),
+          color 0.15s var(--ease),
+          background 0.15s var(--ease),
+          transform 0.15s var(--ease);
+      }
+      li.task:hover .delete,
+      li.task:focus-within .delete {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .delete:hover {
+        color: var(--danger);
+        background: rgba(239, 68, 68, 0.08);
+      }
+      .delete:focus-visible {
+        outline: none;
+        opacity: 1;
+        box-shadow: var(--ring);
+      }
+
+      /* Empty state */
+      .empty {
+        text-align: center;
+        padding: 36px 28px 28px;
+        color: var(--text-soft);
+      }
+      .empty .emoji {
+        font-size: 36px;
+        margin-bottom: 6px;
+      }
+      .empty h3 {
+        margin: 0 0 4px;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .empty p {
+        margin: 0;
+        font-size: 13.5px;
+      }
+
+      /* Footer */
+      footer.bar {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 22px 18px;
+        border-top: 1px solid var(--border);
+        background: linear-gradient(
+          180deg,
+          transparent,
+          color-mix(in oklab, var(--surface-2) 70%, transparent)
+        );
+      }
+      .mood {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        background: var(--surface-2);
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        transition: transform 0.25s var(--ease);
+      }
+      .mood.celebrate {
+        animation: bounce 0.6s var(--ease);
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-6px) rotate(-8deg);
+        }
+        70% {
+          transform: translateY(0) rotate(6deg);
+        }
+      }
+      .progress {
+        position: relative;
+        height: 6px;
+        background: var(--surface-2);
+        border-radius: 999px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+      .progress > span {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 0;
+        background: linear-gradient(90deg, var(--brand), #22d3ee);
+        border-radius: 999px;
+        transition: width 0.4s var(--ease);
+      }
+      .count {
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+        color: var(--text-soft);
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .count b {
+        color: var(--text);
+        font-weight: 700;
+      }
+      .clear {
+        background: transparent;
+        border: 0;
+        color: var(--text-mute);
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+        padding: 6px 8px;
+        border-radius: 8px;
+        font-family: inherit;
+      }
+      .clear:hover {
+        color: var(--danger);
+        background: rgba(239, 68, 68, 0.07);
+      }
+      .clear:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      /* Confetti host */
+      .confetti {
+        position: fixed;
+        pointer-events: none;
+        inset: 0;
+        overflow: hidden;
+        z-index: 9999;
+      }
+
+      /* Tiny screens */
+      @media (max-width: 480px) {
+        header.page {
+          padding: 22px 20px 6px;
+        }
+        header.page h1 {
+          font-size: 26px;
+        }
+        form.compose {
+          padding: 16px 20px 4px;
+        }
+        .filters {
+          padding: 12px 20px 0;
+        }
+        ul.list {
+          padding: 6px 8px;
+        }
+        footer.bar {
+          padding: 12px 16px 16px;
+        }
+        button.add span.label {
+          display: none;
+        }
+        button.add {
+          padding: 0 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app" aria-label="My Tasks application">
+      <div class="chrome" aria-hidden="true">
+        <div class="traffic"><span></span><span></span><span></span></div>
+        <div class="url">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="10" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          todo.app
+        </div>
+        <div class="plus" title="New tab">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+      </div>
+
+      <header class="page">
+        <h1>My Tasks</h1>
+        <p id="greeting">Let's make today count.</p>
+      </header>
+
+      <form class="compose" id="composeForm" autocomplete="off">
+        <label class="field" for="taskInput">
+          <span class="icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </span>
+          <input
+            id="taskInput"
+            name="task"
+            type="text"
+            placeholder="Add a task…"
+            maxlength="240"
+            aria-label="Add a task"
+          />
+        </label>
+        <button class="add" id="addBtn" type="submit" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span class="label">Add</span>
+        </button>
+      </form>
+
+      <div class="filters" role="tablist" aria-label="Filter tasks">
+        <button class="filter" data-filter="all" aria-pressed="true" role="tab">All</button>
+        <button class="filter" data-filter="active" aria-pressed="false" role="tab">Active</button>
+        <button class="filter" data-filter="done" aria-pressed="false" role="tab">Done</button>
+      </div>
+
+      <ul class="list" id="taskList" aria-live="polite"></ul>
+
+      <div class="empty" id="emptyState" hidden>
+        <div class="emoji" aria-hidden="true">📝</div>
+        <h3 id="emptyTitle">No tasks yet</h3>
+        <p id="emptyHint">Add your first task above to get started.</p>
+      </div>
+
+      <footer class="bar">
+        <div class="mood" id="mood" title="Mood">🙂</div>
+        <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+        <div style="display:flex; align-items:center; gap:10px; justify-self:end;">
+          <span class="count" id="counter"><b>0</b> / <b>0</b> done</span>
+          <button class="clear" id="clearBtn" type="button" disabled>Clear done</button>
+        </div>
+      </footer>
+    </main>
+
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+    <script>
+      (function () {
+        const STORAGE_KEY = "todo.app.tasks.v1";
+        const FILTER_KEY = "todo.app.filter.v1";
+
+        /** @typedef {{id:string, text:string, done:boolean, createdAt:number}} Task */
+
+        /** @type {Task[]} */
+        let tasks = [];
+        let filter = "all";
+        let lastDoneCount = 0;
+
+        const $ = (sel) => document.querySelector(sel);
+        const list = $("#taskList");
+        const empty = $("#emptyState");
+        const emptyTitle = $("#emptyTitle");
+        const emptyHint = $("#emptyHint");
+        const input = $("#taskInput");
+        const addBtn = $("#addBtn");
+        const counter = $("#counter");
+        const mood = $("#mood");
+        const progressBar = $("#progressBar");
+        const clearBtn = $("#clearBtn");
+        const greeting = $("#greeting");
+
+        /* ---------- persistence ---------- */
+        function load() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) tasks = JSON.parse(raw);
+            const f = localStorage.getItem(FILTER_KEY);
+            if (f) filter = f;
+          } catch (_) {
+            tasks = [];
+          }
+          if (!Array.isArray(tasks)) tasks = [];
+          if (tasks.length === 0) {
+            tasks = seedTasks();
+            save();
+          }
+        }
+        function save() {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+          localStorage.setItem(FILTER_KEY, filter);
+        }
+
+        function seedTasks() {
+          const now = Date.now();
+          return [
+            { id: uid(), text: "Buy groceries", done: true, createdAt: now - 5000 },
+            { id: uid(), text: "Call mom", done: true, createdAt: now - 4000 },
+            { id: uid(), text: "Finish design draft", done: false, createdAt: now - 3000 },
+            { id: uid(), text: "Workout 30 min", done: false, createdAt: now - 2000 },
+          ];
+        }
+
+        function uid() {
+          return Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        }
+
+        /* ---------- rendering ---------- */
+        function render() {
+          const visible = tasks.filter((t) => {
+            if (filter === "active") return !t.done;
+            if (filter === "done") return t.done;
+            return true;
+          });
+
+          // Diff-free simple render is fine for small lists
+          list.innerHTML = "";
+          for (const task of visible) list.appendChild(renderTask(task));
+
+          // Empty state
+          if (tasks.length === 0) {
+            empty.hidden = false;
+            emptyTitle.textContent = "No tasks yet";
+            emptyHint.textContent = "Add your first task above to get started.";
+          } else if (visible.length === 0) {
+            empty.hidden = false;
+            if (filter === "active") {
+              emptyTitle.textContent = "All done! 🎉";
+              emptyHint.textContent = "Time for a break — you've earned it.";
+            } else {
+              emptyTitle.textContent = "Nothing here yet";
+              emptyHint.textContent = "Completed tasks will show up here.";
+            }
+          } else {
+            empty.hidden = true;
+          }
+
+          // Counter & progress
+          const done = tasks.filter((t) => t.done).length;
+          const total = tasks.length;
+          counter.innerHTML = `<b>${done}</b> / <b>${total}</b> done`;
+          const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+          progressBar.style.width = pct + "%";
+
+          // Clear button
+          clearBtn.disabled = done === 0;
+
+          // Mood
+          updateMood(done, total);
+
+          // Celebration when all complete
+          if (total > 0 && done === total && done !== lastDoneCount) {
+            celebrate();
+          }
+          lastDoneCount = done;
+
+          // Filter buttons
+          document.querySelectorAll(".filter").forEach((b) => {
+            b.setAttribute(
+              "aria-pressed",
+              b.dataset.filter === filter ? "true" : "false",
+            );
+          });
+        }
+
+        function renderTask(task) {
+          const li = document.createElement("li");
+          li.className = "task" + (task.done ? " done" : "");
+          li.dataset.id = task.id;
+
+          // checkbox
+          const checkWrap = document.createElement("label");
+          checkWrap.className = "check";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = task.done;
+          cb.setAttribute("aria-label", task.done ? "Mark as not done" : "Mark as done");
+          cb.addEventListener("change", () => toggle(task.id));
+          const tick = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          tick.setAttribute("viewBox", "0 0 24 24");
+          tick.setAttribute("fill", "none");
+          tick.setAttribute("stroke", "currentColor");
+          tick.setAttribute("stroke-width", "3");
+          tick.setAttribute("stroke-linecap", "round");
+          tick.setAttribute("stroke-linejoin", "round");
+          tick.innerHTML = '<path d="M5 12l5 5L20 7"/>';
+          checkWrap.appendChild(cb);
+          checkWrap.appendChild(tick);
+
+          // text
+          const text = document.createElement("div");
+          text.className = "task-text";
+          text.textContent = task.text;
+          text.tabIndex = 0;
+          text.title = "Double-click to edit";
+          text.addEventListener("dblclick", () => beginEdit(text, task.id));
+          text.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && text.getAttribute("contenteditable") !== "true") {
+              e.preventDefault();
+              beginEdit(text, task.id);
+            }
+          });
+
+          // delete
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "delete";
+          del.setAttribute("aria-label", "Delete task");
+          del.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>`;
+          del.addEventListener("click", () => remove(task.id, li));
+
+          li.appendChild(checkWrap);
+          li.appendChild(text);
+          li.appendChild(del);
+          return li;
+        }
+
+        function beginEdit(el, id) {
+          el.setAttribute("contenteditable", "true");
+          el.focus();
+          // place caret at end
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          range.collapse(false);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+
+          const finish = (commit) => {
+            el.removeAttribute("contenteditable");
+            el.removeEventListener("keydown", onKey);
+            el.removeEventListener("blur", onBlur);
+            if (commit) {
+              const value = el.textContent.trim();
+              const t = tasks.find((x) => x.id === id);
+              if (!t) return;
+              if (value.length === 0) {
+                // Remove if cleared
+                tasks = tasks.filter((x) => x.id !== id);
+              } else {
+                t.text = value;
+              }
+              save();
+              render();
+            } else {
+              const t = tasks.find((x) => x.id === id);
+              if (t) el.textContent = t.text;
+            }
+          };
+          const onKey = (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              finish(true);
+            } else if (e.key === "Escape") {
+              e.preventDefault();
+              finish(false);
+            }
+          };
+          const onBlur = () => finish(true);
+          el.addEventListener("keydown", onKey);
+          el.addEventListener("blur", onBlur);
+        }
+
+        /* ---------- actions ---------- */
+        function add(text) {
+          const value = text.trim();
+          if (!value) return;
+          tasks.unshift({
+            id: uid(),
+            text: value,
+            done: false,
+            createdAt: Date.now(),
+          });
+          save();
+          render();
+        }
+
+        function toggle(id) {
+          const t = tasks.find((x) => x.id === id);
+          if (!t) return;
+          t.done = !t.done;
+          save();
+          render();
+        }
+
+        function remove(id, liEl) {
+          // animate out then re-render
+          if (liEl) {
+            liEl.classList.add("removing");
+            liEl.addEventListener(
+              "animationend",
+              () => {
+                tasks = tasks.filter((x) => x.id !== id);
+                save();
+                render();
+              },
+              { once: true },
+            );
+          } else {
+            tasks = tasks.filter((x) => x.id !== id);
+            save();
+            render();
+          }
+        }
+
+        function clearDone() {
+          if (!tasks.some((t) => t.done)) return;
+          tasks = tasks.filter((t) => !t.done);
+          save();
+          render();
+        }
+
+        /* ---------- mood + celebrations ---------- */
+        function updateMood(done, total) {
+          let face = "🙂";
+          if (total === 0) face = "✨";
+          else if (done === total) face = "🥳";
+          else if (done / total >= 0.75) face = "😄";
+          else if (done / total >= 0.5) face = "😊";
+          else if (done / total >= 0.25) face = "🙂";
+          else face = "🌱";
+          mood.textContent = face;
+        }
+
+        function celebrate() {
+          mood.classList.remove("celebrate");
+          // restart animation
+          void mood.offsetWidth;
+          mood.classList.add("celebrate");
+          confettiBurst();
+        }
+
+        function confettiBurst() {
+          const host = document.getElementById("confetti");
+          const colors = ["#4f46e5", "#22d3ee", "#f59e0b", "#ef4444", "#10b981", "#ec4899"];
+          const count = 80;
+          const w = window.innerWidth;
+          for (let i = 0; i < count; i++) {
+            const piece = document.createElement("span");
+            const size = 6 + Math.random() * 6;
+            const left = Math.random() * w;
+            const color = colors[(Math.random() * colors.length) | 0];
+            piece.style.cssText = `
+              position:absolute; top:-12px; left:${left}px;
+              width:${size}px; height:${size * 0.4}px;
+              background:${color}; border-radius:2px;
+              transform: rotate(${Math.random() * 360}deg);
+              opacity:0.95;
+              animation: fall ${1.2 + Math.random() * 1.4}s ${Math.random() * 0.2}s cubic-bezier(.2,.7,.3,1) forwards;
+            `;
+            host.appendChild(piece);
+            setTimeout(() => piece.remove(), 2800);
+          }
+        }
+
+        // Inject confetti keyframes once
+        const kf = document.createElement("style");
+        kf.textContent = `
+          @keyframes fall {
+            to {
+              transform: translateY(110vh) rotate(720deg);
+              opacity: 0.9;
+            }
+          }
+        `;
+        document.head.appendChild(kf);
+
+        /* ---------- greeting ---------- */
+        function setGreeting() {
+          const h = new Date().getHours();
+          let part = "today";
+          if (h < 5) part = "tonight";
+          else if (h < 12) part = "this morning";
+          else if (h < 17) part = "this afternoon";
+          else if (h < 21) part = "this evening";
+          else part = "tonight";
+          greeting.textContent = `Let's make ${part} count.`;
+        }
+
+        /* ---------- wire up ---------- */
+        document.getElementById("composeForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          add(input.value);
+          input.value = "";
+          addBtn.disabled = true;
+          input.focus();
+        });
+        input.addEventListener("input", () => {
+          addBtn.disabled = input.value.trim().length === 0;
+        });
+        document.querySelectorAll(".filter").forEach((b) => {
+          b.addEventListener("click", () => {
+            filter = b.dataset.filter;
+            save();
+            render();
+          });
+        });
+        clearBtn.addEventListener("click", clearDone);
+
+        // Keyboard: '/' focuses input
+        document.addEventListener("keydown", (e) => {
+          if (
+            e.key === "/" &&
+            document.activeElement !== input &&
+            !(document.activeElement && document.activeElement.isContentEditable)
+          ) {
+            e.preventDefault();
+            input.focus();
+          }
+        });
+
+        load();
+        setGreeting();
+        render();
+        // Ensure no initial celebration on load
+        lastDoneCount = tasks.filter((t) => t.done).length;
+      })();
+    </script>
+  </body>
+</html>
